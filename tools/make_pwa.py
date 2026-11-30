@@ -11,10 +11,12 @@ HEAD=f'''<link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-180.png">
 '''
+h=re.sub(r'<link[^>]*rel="(?:manifest|apple-touch-icon)"[^>]*>\s*','',h)
 h=h.replace('</title>','</title>\n'+HEAD,1)
 TAIL='''<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});</script>
 '''
-k=h.rindex('</body>');h=h[:k]+TAIL+h[k:]
+if 'serviceWorker' not in h:
+    k=h.rindex('</body>');h=h[:k]+TAIL+h[k:]
 out=f'{d}/pwa';os.makedirs(out,exist_ok=True)
 open(f'{out}/index.html','w',encoding='utf-8').write(h)
 ver=hashlib.sha1(h.encode()).hexdigest()[:10]
