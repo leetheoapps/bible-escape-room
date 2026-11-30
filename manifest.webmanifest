@@ -1,0 +1,1 @@
+{"name": "Bible Escape Room — The Lost Scrolls", "short_name": "Escape Room", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "any", "background_color": "#1b140e", "theme_color": "#1b140e", "icons": [{"src": "icon-180.png", "sizes": "180x180", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
