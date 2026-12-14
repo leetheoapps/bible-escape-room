@@ -18,6 +18,10 @@ TAIL='''<script>if('serviceWorker' in navigator)navigator.serviceWorker.register
 if 'serviceWorker' not in h:
     k=h.rindex('</body>');h=h[:k]+TAIL+h[k:]
 out=f'{d}/pwa';os.makedirs(out,exist_ok=True)
+# Safety check: home-screen settings must sit inside <head>, or Safari makes a plain bookmark instead of an app.
+_e=re.search(r'</head\s*>',h,re.I)
+for _k in ('apple-mobile-web-app-capable','rel="manifest"','apple-touch-icon'):
+    assert _e and 0<=h.find(_k)<_e.start(), 'STOP: '+_k+' is missing or outside <head>; Safari will not install this as an app'
 open(f'{out}/index.html','w',encoding='utf-8').write(h)
 ver=hashlib.sha1(h.encode()).hexdigest()[:10]
 sw=open(os.path.expanduser('~/wtc/tools/sw.template.js')).read().replace('wtc-',pref+'-').replace('__VER__',ver).replace(", './weeks/index.json'","")
